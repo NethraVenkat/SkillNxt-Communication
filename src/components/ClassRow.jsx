@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import GlassCard from "./GlassCard";
-import Classmodal from "./Classmodal";
+import ClassModal from "./ClassModal";
 import Button from "./Button";
 import { fadeUp } from "../lib/variants";
 
