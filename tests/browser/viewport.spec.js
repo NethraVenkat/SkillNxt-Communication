@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
 import {lessons} from '../../src/content.js';
 
-test('fixed navigation and every page fit phone, landscape, tablet and desktop viewports',async({page})=>{
- test.setTimeout(360000);
+const viewports=[{width:320,height:568},{width:390,height:844},{width:844,height:390},{width:768,height:1024},{width:1024,height:768},{width:1366,height:768},{width:1920,height:1080}];
+for(const size of viewports)test(`fixed navigation and all eight pages fit ${size.width} x ${size.height}`,async({page})=>{
+ test.setTimeout(180000);
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const size of [{width:320,height:568},{width:390,height:844},{width:844,height:390},{width:768,height:1024},{width:1024,height:768},{width:1366,height:768},{width:1920,height:1080}]){
   await page.setViewportSize(size);await page.goto('/');await page.evaluate(()=>localStorage.clear());await page.reload();
   const fit=async(selector)=>{
    const result=await page.locator(selector).evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,height:el.clientHeight,bottom:el.getBoundingClientRect().bottom,viewport:innerHeight,body:document.documentElement.scrollHeight}));
@@ -28,5 +28,4 @@ test('fixed navigation and every page fit phone, landscape, tablet and desktop v
    if(size.width>760){const side=await page.locator('.sidebar').boundingBox();expect(side.y).toBe(header.height);expect(side.y+side.height).toBeLessThanOrEqual(size.height+1);}
    if(i===7&&[390,1366].includes(size.width))await page.screenshot({path:`test-results/viewport-${size.width}.png`,animations:'disabled'});
   }
- }
 });
